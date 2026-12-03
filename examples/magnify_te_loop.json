@@ -1,0 +1,706 @@
+{
+ "last_node_id": 7,
+ "last_link_id": 8,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "Note",
+   "pos": [
+    80,
+    60
+   ],
+   "size": [
+    470,
+    250
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "Magnify × TE-Speed SeedVR2（逐块）示例\n\n1. Magnify Tile 把图切成 N 块，输出分块 batch + plan + 超采尺寸。\n2. Magnify TE Loop 在一个 prompt 内把这 N 块**逐张**喂给 TE 的 SeedVR2。\n   —— TE 的集成节点没有 batch_size，多块一起喂会被当成视频帧，出现重影。\n   —— max_long_edge=0 表示自动取 plan 的 resolution_long（TE 要的是长边）。\n3. Magnify Merge 按 plan 把 N 张结果羽化拼回整图。\n\n接 TE 时 max_tile_mp 可以放宽到 9~10（实测 9.38 MP 能跑，12 MP 才 OOM）。\n3×2 六块约 110 s，4×1 四块约 105 s（3060 6 GB，1536×1024 @4×）。"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    80,
+    360
+   ],
+   "size": [
+    420,
+    440
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "MagnifyTile",
+   "pos": [
+    560,
+    330
+   ],
+   "size": [
+    380,
+    400
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "name": "tiling",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "tiling"
+     }
+    },
+    {
+     "name": "scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale"
+     }
+    },
+    {
+     "name": "grid_preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "grid_preset"
+     }
+    },
+    {
+     "name": "tolerance",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tolerance"
+     }
+    },
+    {
+     "name": "overlap",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "overlap"
+     }
+    },
+    {
+     "name": "supersample",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "supersample"
+     }
+    },
+    {
+     "name": "multiple_of",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "multiple_of"
+     }
+    },
+    {
+     "name": "max_tile_mp",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "max_tile_mp"
+     }
+    },
+    {
+     "name": "max_tile_edge",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_tile_edge"
+     }
+    },
+    {
+     "name": "max_tiles",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_tiles"
+     }
+    },
+    {
+     "name": "min_tile_src",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "min_tile_src"
+     }
+    },
+    {
+     "name": "model_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model_mode"
+     }
+    },
+    {
+     "name": "model_scale",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "model_scale"
+     }
+    },
+    {
+     "name": "resize_method",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "resize_method"
+     }
+    },
+    {
+     "name": "preview",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "preview"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "plan",
+     "type": "MAGNIFY_PLAN",
+     "links": [
+      3,
+      7
+     ]
+    },
+    {
+     "name": "resolution",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "resolution_long",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "tile_width",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "tile_height",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "input_tile_w",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "input_tile_h",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "grid_x",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "grid_y",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "out_width",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "out_height",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MagnifyTile"
+   },
+   "widgets_values": [
+    true,
+    4.0,
+    "auto",
+    0.1,
+    64,
+    0.2,
+    16,
+    9.0,
+    2560,
+    9,
+    192,
+    "size",
+    4,
+    "bicubic",
+    true
+   ],
+   "title": "Magnify 分块 · Tile (自适应)",
+   "color": "#1b3a2f",
+   "bgcolor": "#2f6b52"
+  },
+  {
+   "id": 4,
+   "type": "TESpeedSeedVR2Loader",
+   "pos": [
+    560,
+    790
+   ],
+   "size": [
+    400,
+    160
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "dit_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "dit_name"
+     }
+    },
+    {
+     "name": "vae_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "vae_name"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      4
+     ]
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TESpeedSeedVR2Loader"
+   },
+   "widgets_values": [
+    "seedvr2_3b_int8_convrot.safetensors",
+    "ema_vae_fp16.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "MagnifyTeLoop",
+   "pos": [
+    1000,
+    330
+   ],
+   "size": [
+    360,
+    330
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 4
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 5
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "mode"
+     }
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "max_long_edge",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_long_edge"
+     }
+    },
+    {
+     "name": "color_correction_method",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "color_correction_method"
+     }
+    },
+    {
+     "name": "attention_backend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "attention_backend"
+     }
+    },
+    {
+     "name": "plan",
+     "type": "MAGNIFY_PLAN",
+     "link": 3
+    },
+    {
+     "name": "vae_tiling",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "vae_tiling"
+     }
+    },
+    {
+     "name": "vae_tile_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "vae_tile_size"
+     }
+    },
+    {
+     "name": "vae_tile_overlap",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "vae_tile_overlap"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      6
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MagnifyTeLoop"
+   },
+   "widgets_values": [
+    1,
+    "speed",
+    42,
+    "randomize",
+    0,
+    "lab",
+    "sage",
+    "auto",
+    512,
+    64
+   ],
+   "title": "Magnify 超分 · TE Loop (逐块)",
+   "color": "#2a1b3a",
+   "bgcolor": "#4f2f6b"
+  },
+  {
+   "id": 6,
+   "type": "MagnifyMerge",
+   "pos": [
+    1420,
+    330
+   ],
+   "size": [
+    330,
+    240
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 6
+    },
+    {
+     "name": "plan",
+     "type": "MAGNIFY_PLAN",
+     "link": 7
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     }
+    },
+    {
+     "name": "feather_power",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather_power"
+     }
+    },
+    {
+     "name": "color_match",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "color_match"
+     }
+    },
+    {
+     "name": "auto_crop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_crop"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MagnifyMerge"
+   },
+   "widgets_values": [
+    "feather",
+    1.0,
+    "off",
+    true
+   ],
+   "title": "Magnify 合成 · Merge (羽化)",
+   "color": "#1b3a2f",
+   "bgcolor": "#2f6b52"
+  },
+  {
+   "id": 7,
+   "type": "SaveImage",
+   "pos": [
+    1800,
+    330
+   ],
+   "size": [
+    430,
+    520
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "magnify_te_loop"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   3,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   1,
+   5,
+   9,
+   "MAGNIFY_PLAN"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   1,
+   "MODEL"
+  ],
+  [
+   5,
+   4,
+   1,
+   5,
+   2,
+   "VAE"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   7,
+   3,
+   1,
+   6,
+   1,
+   "MAGNIFY_PLAN"
+  ],
+  [
+   8,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

@@ -1,0 +1,869 @@
+{
+ "last_node_id": 8,
+ "last_link_id": 8,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "Note",
+   "pos": [
+    120,
+    60
+   ],
+   "size": [
+    420,
+    210
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "Magnify 示例：自适应分块 + 超采分辨率 + 羽化合成\n\n1. Magnify Tile 自动选分块形态（auto），并按 max_tile_mp 预算加密块数。\n2. Tile.image = 分块 batch；Tile.resolution = 短边目标，接 SeedVR2 的 resolution；\n   Tile.resolution_long = 长边目标，给只吃长边的工作流用。\n3. SeedVR2 的 batch_size 必须为 1、temporal_overlap 为 0，\n   否则它会把分块当成视频帧做时序注意力。\n4. Magnify Merge 只需要 image + plan，块尺寸随意（会自动对齐）。\n\n6 GB 显存建议：max_tile_mp=2.0、max_tile_edge=1600。\n先跑 scale=2.0 验证链路，再改 4.0 出片。"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    120,
+    320
+   ],
+   "size": [
+    420,
+    460
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "MagnifyTile",
+   "pos": [
+    620,
+    300
+   ],
+   "size": [
+    360,
+    380
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "name": "tiling",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "tiling"
+     }
+    },
+    {
+     "name": "scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "scale"
+     }
+    },
+    {
+     "name": "grid_preset",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "grid_preset"
+     }
+    },
+    {
+     "name": "tolerance",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "tolerance"
+     }
+    },
+    {
+     "name": "overlap",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "overlap"
+     }
+    },
+    {
+     "name": "supersample",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "supersample"
+     }
+    },
+    {
+     "name": "multiple_of",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "multiple_of"
+     }
+    },
+    {
+     "name": "max_tile_mp",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "max_tile_mp"
+     }
+    },
+    {
+     "name": "max_tile_edge",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_tile_edge"
+     }
+    },
+    {
+     "name": "max_tiles",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_tiles"
+     }
+    },
+    {
+     "name": "min_tile_src",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "min_tile_src"
+     }
+    },
+    {
+     "name": "model_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model_mode"
+     }
+    },
+    {
+     "name": "model_scale",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "model_scale"
+     }
+    },
+    {
+     "name": "resize_method",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "resize_method"
+     }
+    },
+    {
+     "name": "preview",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "preview"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "plan",
+     "type": "MAGNIFY_PLAN",
+     "links": [
+      3
+     ]
+    },
+    {
+     "name": "resolution",
+     "type": "INT",
+     "links": [
+      4
+     ]
+    },
+    {
+     "name": "resolution_long",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "tile_width",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "tile_height",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "input_tile_w",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "input_tile_h",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "grid_x",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "grid_y",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "out_width",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "out_height",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MagnifyTile"
+   },
+   "widgets_values": [
+    true,
+    2.0,
+    "auto",
+    0.1,
+    64,
+    0.2,
+    16,
+    2.0,
+    1600,
+    9,
+    192,
+    "size",
+    4,
+    "bicubic",
+    true
+   ],
+   "color": "#1b3a2f",
+   "bgcolor": "#2f6b52"
+  },
+  {
+   "id": 4,
+   "type": "SeedVR2LoadDiTModel",
+   "pos": [
+    620,
+    740
+   ],
+   "size": [
+    380,
+    320
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "device",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "blocks_to_swap",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "blocks_to_swap"
+     }
+    },
+    {
+     "name": "swap_io_components",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "swap_io_components"
+     }
+    },
+    {
+     "name": "offload_device",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "cache_model",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cache_model"
+     }
+    },
+    {
+     "name": "attention_mode",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "torch_compile_args",
+     "type": "TORCH_COMPILE_ARGS",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "SEEDVR2_DIT",
+     "type": "SEEDVR2_DIT",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SeedVR2LoadDiTModel"
+   },
+   "widgets_values": [
+    "seedvr2_ema_3b_fp8_e4m3fn.safetensors",
+    "cuda:0",
+    32,
+    false,
+    "cpu",
+    false,
+    "flash_attn_2"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "SeedVR2LoadVAEModel",
+   "pos": [
+    620,
+    1100
+   ],
+   "size": [
+    380,
+    330
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "device",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "encode_tiled",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "encode_tiled"
+     }
+    },
+    {
+     "name": "encode_tile_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "encode_tile_size"
+     }
+    },
+    {
+     "name": "encode_tile_overlap",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "encode_tile_overlap"
+     }
+    },
+    {
+     "name": "decode_tiled",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "decode_tiled"
+     }
+    },
+    {
+     "name": "decode_tile_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "decode_tile_size"
+     }
+    },
+    {
+     "name": "decode_tile_overlap",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "decode_tile_overlap"
+     }
+    },
+    {
+     "name": "tile_debug",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "offload_device",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "cache_model",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "cache_model"
+     }
+    },
+    {
+     "name": "torch_compile_args",
+     "type": "TORCH_COMPILE_ARGS",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "SEEDVR2_VAE",
+     "type": "SEEDVR2_VAE",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SeedVR2LoadVAEModel"
+   },
+   "widgets_values": [
+    "ema_vae_fp16.safetensors",
+    "cuda:0",
+    true,
+    512,
+    128,
+    true,
+    512,
+    128,
+    "false",
+    "none",
+    false
+   ]
+  },
+  {
+   "id": 6,
+   "type": "SeedVR2VideoUpscaler",
+   "pos": [
+    1060,
+    300
+   ],
+   "size": [
+    360,
+    400
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "dit",
+     "type": "SEEDVR2_DIT",
+     "link": 5
+    },
+    {
+     "name": "vae",
+     "type": "SEEDVR2_VAE",
+     "link": 6
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "resolution",
+     "type": "INT",
+     "link": 4,
+     "widget": {
+      "name": "resolution"
+     }
+    },
+    {
+     "name": "max_resolution",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_resolution"
+     }
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "batch_size"
+     }
+    },
+    {
+     "name": "uniform_batch_size",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "uniform_batch_size"
+     }
+    },
+    {
+     "name": "color_correction",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "temporal_overlap",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "temporal_overlap"
+     }
+    },
+    {
+     "name": "prepend_frames",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "prepend_frames"
+     }
+    },
+    {
+     "name": "input_noise_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "input_noise_scale"
+     }
+    },
+    {
+     "name": "latent_noise_scale",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "latent_noise_scale"
+     }
+    },
+    {
+     "name": "offload_device",
+     "type": "COMBO",
+     "link": null
+    },
+    {
+     "name": "enable_debug",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "enable_debug"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SeedVR2VideoUpscaler"
+   },
+   "widgets_values": [
+    3125633292,
+    "randomize",
+    1024,
+    0,
+    1,
+    false,
+    "lab",
+    0,
+    0,
+    0,
+    0,
+    "cpu",
+    false
+   ],
+   "color": "#3a2a1b",
+   "bgcolor": "#6b4f2f"
+  },
+  {
+   "id": 7,
+   "type": "MagnifyMerge",
+   "pos": [
+    1480,
+    300
+   ],
+   "size": [
+    320,
+    230
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "plan",
+     "type": "MAGNIFY_PLAN",
+     "link": 3
+    },
+    {
+     "name": "blend",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "blend"
+     }
+    },
+    {
+     "name": "feather_power",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "feather_power"
+     }
+    },
+    {
+     "name": "color_match",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "color_match"
+     }
+    },
+    {
+     "name": "auto_crop",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "auto_crop"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MagnifyMerge"
+   },
+   "widgets_values": [
+    "feather",
+    1.0,
+    "off",
+    true
+   ],
+   "color": "#1b3a2f",
+   "bgcolor": "#2f6b52"
+  },
+  {
+   "id": 8,
+   "type": "SaveImage",
+   "pos": [
+    1840,
+    300
+   ],
+   "size": [
+    420,
+    520
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "magnify"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   3,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   1,
+   7,
+   1,
+   "MAGNIFY_PLAN"
+  ],
+  [
+   4,
+   3,
+   2,
+   6,
+   4,
+   "INT"
+  ],
+  [
+   5,
+   4,
+   0,
+   6,
+   1,
+   "SEEDVR2_DIT"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   2,
+   "SEEDVR2_VAE"
+  ],
+  [
+   7,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   7,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

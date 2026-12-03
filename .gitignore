@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.idea/
+.vscode/
+
+# 图像素材暂不纳入仓库
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
