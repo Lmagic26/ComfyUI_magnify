@@ -1,5 +1,7 @@
 # ComfyUI_magnify
 
+Adaptive tiling and super-resolution-aware preprocessing for size-driven upscalers.
+
 自适应分块与超采分辨率的前后处理套件。为 SeedVR2、VOSR2、ESRGAN 一类超分模型提供尺寸匹配、上下文充足、无冗余重采样的图像块，并将模型输出无缝拼回整图。
 
 包含三个节点：
